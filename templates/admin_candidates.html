@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Candidate Management{% endblock %}
+
+{% block content %}
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <h2>Add New Candidate</h2>
+
+        <form method="POST">
+
+            <label>Candidate Name</label>
+            <input type="text" name="candidate_name"
+                   placeholder="Enter candidate name" required>
+
+            <label>Student ID</label>
+            <input type="text" name="student_id"
+                   placeholder="Enter student ID" required>
+
+            <label>Department</label>
+            <input type="text" name="department"
+                   placeholder="Enter department">
+
+            <label>Manifesto</label>
+            <textarea name="manifesto"
+                      placeholder="Enter candidate manifesto"></textarea>
+
+            <button type="submit" class="auth-btn">
+                Add Candidate
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<section class="features">
+
+    <h2>Registered Candidates</h2>
+
+    <div class="feature-container">
+
+        {% for candidate in candidates %}
+
+        <div class="feature-card">
+
+            <h3>{{ candidate.candidate_name }}</h3>
+            <p>Student ID: {{ candidate.student_id }}</p>
+            <p>Department: {{ candidate.department or 'N/A' }}</p>
+            <p>Manifesto: {{ candidate.manifesto or 'N/A' }}</p>
+
+        </div>
+
+        {% else %}
+
+        <p>No candidates added yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,71 @@
+
+{% extends "base.html" %}
+
+{% block title %}Eligible Voters{% endblock %}
+
+{% block content %}
+
+<section class="features">
+
+    <h2>Eligible Voter Management</h2>
+    <p>Select voters who are allowed to participate in this election.</p>
+
+    <div class="auth-container">
+        <div class="auth-card">
+
+            <h3>Add Eligible Voter</h3>
+
+            <form method="POST">
+
+                <label>Select Voter</label>
+
+                <select name="voter_id" required>
+
+                    <option value="">Choose a verified voter</option>
+
+                    {% for voter in voters %}
+                        {% if voter.is_verified %}
+
+                        <option value="{{ voter.voter_id }}">
+                            {{ voter.full_name }} - {{ voter.student_id }}
+                        </option>
+
+                        {% endif %}
+                    {% endfor %}
+
+                </select>
+
+                <button type="submit" class="auth-btn">
+                    Add Voter
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+    <h2>Eligible Voters List</h2>
+
+    <div class="feature-container">
+
+        {% for voter in eligible_voters %}
+
+        <div class="feature-card">
+
+            <h3>{{ voter.full_name }}</h3>
+            <p>Student ID: {{ voter.student_id }}</p>
+            <p>Department: {{ voter.department or 'N/A' }}</p>
+
+        </div>
+
+        {% else %}
+
+        <p>No eligible voters assigned yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

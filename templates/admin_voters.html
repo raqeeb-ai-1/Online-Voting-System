@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Voter Management{% endblock %}
+
+{% block content %}
+
+<section class="features voter-management-page">
+
+    <h2>Voter Management</h2>
+    <p style="margin-bottom: 45px;">
+    View and verify registered voters.
+</p>
+
+    <div class="feature-container">
+
+        {% for voter in voters %}
+
+        <div class="feature-card">
+
+            <h3>{{ voter.full_name }}</h3>
+
+            <p>Student ID: {{ voter.student_id }}</p>
+            <p>Email: {{ voter.email }}</p>
+            <p>Department: {{ voter.department or 'N/A' }}</p>
+            <p>Class: {{ voter.class_name or 'N/A' }}</p>
+
+            {% if voter.is_verified %}
+
+                <p style="color: green;">
+                    Verified
+                </p>
+
+            {% else %}
+
+                <p style="color: red;">
+                    Not Verified
+                </p>
+
+                <form method="POST"
+                      action="{{ url_for('admin.verify_voter', voter_id=voter.voter_id) }}">
+
+                    <button type="submit" class="auth-btn">
+                        Verify Voter
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+        </div>
+
+        {% else %}
+
+            <p>No voters registered yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

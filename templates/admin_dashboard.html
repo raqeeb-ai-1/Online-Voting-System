@@ -1,0 +1,61 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<section class="features">
+
+    <h2>Welcome, Admin!</h2>
+
+    <p class="dashboard-subtitle">Manage your Online Voting System</p>
+
+    <div class="feature-container">
+
+       <div class="feature-card">
+    <h3>Voter Management</h3>
+    <p>View and verify registered voters.</p>
+
+    <br>
+
+    <a href="{{ url_for('admin.voters') }}" class="auth-btn">
+        Manage Voters
+    </a>
+</div>
+
+       <div class="feature-card">
+    <h3>Election Management</h3>
+    <p>Create and manage multiple elections.</p>
+
+    <br>
+
+    <a href="{{ url_for('admin.elections') }}" class="auth-btn">
+        Manage Elections
+    </a>
+    
+</div>
+
+        <div class="feature-card">
+            <h3>Candidate Management</h3>
+            <p>Add and manage election candidates.</p>
+            <br>
+<a href="{{ url_for('admin.elections') }}" class="auth-btn">
+    Manage Candidates
+</a>
+        </div>
+
+        <div class="feature-card">
+            <h3>Results Management</h3>
+            <p>Manage and publish election results.</p>
+            <br>
+<a href="{{ url_for('admin.elections') }}" class="auth-btn">
+    Manage Results
+</a>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

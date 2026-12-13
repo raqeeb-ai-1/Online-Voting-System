@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Online Voting System{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h2>Online Voting System</h2>
+
+            <div class="nav-links">
+
+                <a href="{{ url_for('home') }}">Home</a>
+
+                {% if session.get('voter_id') %}
+
+                    <a href="{{ url_for('voting.available_elections') }}">
+                        My Elections
+                    </a>
+
+                    <a href="{{ url_for('auth.logout') }}">Logout</a>
+
+                {% elif session.get('admin_id') %}
+
+                    <a href="{{ url_for('admin.dashboard') }}">
+                        Dashboard
+                    </a>
+
+                    <a href="{{ url_for('admin.logout') }}">Logout</a>
+
+                {% else %}
+
+                    <a href="{{ url_for('auth.login_page') }}">Login</a>
+
+                    <a href="{{ url_for('auth.register_page') }}">Register</a>
+
+                {% endif %}
+
+                <a href="{{ url_for('admin.login') }}">Admin Login</a>
+
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-container">
+                    {% for category, message in messages %}
+                        <p class="flash {{ category }}">{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <footer>
+        <p>Online Voting System | Educational Project</p>
+    </footer>
+
+</body>
+</html>

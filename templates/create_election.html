@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Create Election{% endblock %}
+
+{% block content %}
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <h2>Create New Election</h2>
+
+        <form method="POST">
+
+            <label>Election Name</label>
+            <input type="text"
+                   name="election_name"
+                   placeholder="Enter election name"
+                   required>
+
+            <label>Description</label>
+            <textarea name="description"
+                      placeholder="Enter election description"></textarea>
+
+            <label>Start Date & Time</label>
+            <input type="datetime-local"
+                   name="start_at"
+                   required>
+
+            <label>End Date & Time</label>
+            <input type="datetime-local"
+                   name="end_at"
+                   required>
+
+            <button type="submit" class="auth-btn">
+                Create Election
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

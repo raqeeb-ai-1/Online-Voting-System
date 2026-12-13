@@ -1,0 +1,93 @@
+
+{% extends "base.html" %}
+
+{% block title %}Available Elections{% endblock %}
+
+{% block content %}
+
+<section class="features">
+
+    <h2>Available Elections</h2>
+    <p style="margin-bottom: 45px;">
+    View elections in which you are eligible to vote.
+</p>
+
+    <div class="feature-container">
+
+        {% for election in elections %}
+
+        <div class="feature-card">
+
+            <h3>{{ election.election_name }}</h3>
+
+            <p>{{ election.description or 'No description' }}</p>
+
+            <p>Start: {{ election.start_at }}</p>
+            <p>End: {{ election.end_at }}</p>
+
+            <p>Status: {{ election.voting_status }}</p>
+
+            {% if election.voting_status == 'Open' %}
+
+                <a href="{{ url_for('voting.election_candidates', election_id=election.election_id) }}"
+                class="vote-now-btn"
+                   style="display: inline-block;
+                          width: auto;
+                          margin-top: 15px;
+                          padding: 9px 16px;
+                          background: #0A2540;
+                          color: white;
+                          font-size: 14px;
+                          border-radius: 6px;
+                          text-decoration: none;">
+
+                    Vote Now
+
+                </a>
+
+            {% elif election.voting_status == 'Upcoming' %}
+
+                <p>Voting has not started yet.</p>
+
+            {% else %}
+
+    <p>Voting has ended.</p>
+
+    {% if election.results_published %}
+
+        <a href="{{ url_for('voting.voter_results', election_id=election.election_id) }}"
+           style="display: inline-block;
+                  width: auto;
+                  margin-top: 10px;
+                  padding: 9px 16px;
+                  background: #0A2540;
+                  color: white;
+                  font-size: 14px;
+                  border-radius: 6px;
+                  text-decoration: none;">
+
+            View Results
+
+        </a>
+
+    {% else %}
+
+        <p>Results have not been published yet.</p>
+
+    {% endif %}
+
+{% endif %}
+
+        </div>
+
+        {% else %}
+
+        <p>No eligible elections available.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,52 @@
+
+{% extends "base.html" %}
+
+{% block title %}Election Results{% endblock %}
+
+{% block content %}
+
+<section class="features">
+
+    <h2>Published Election Results</h2>
+
+    <div class="feature-container">
+
+        {% for candidate in results %}
+
+        <div class="feature-card">
+
+            {% if candidate in winners %}
+
+            <div style="background: #16a34a;
+                        color: white;
+                        padding: 8px 15px;
+                        border-radius: 6px;
+                        display: inline-block;
+                        margin-bottom: 12px;
+                        font-weight: bold;">
+                🏆 WINNER
+            </div>
+
+            {% endif %}
+
+            <h3>{{ candidate.candidate_name }}</h3>
+
+            <p>Student ID: {{ candidate.student_id }}</p>
+
+            <p>Department: {{ candidate.department or 'N/A' }}</p>
+
+            <h3>Total Votes: {{ candidate.total_votes }}</h3>
+
+        </div>
+
+        {% else %}
+
+        <p>No results available.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

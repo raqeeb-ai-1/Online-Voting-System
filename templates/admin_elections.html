@@ -1,0 +1,112 @@
+
+
+{% extends "base.html" %}
+
+{% block title %}Election Management{% endblock %}
+
+{% block content %}
+
+<section class="features">
+
+    <h2>Election Management</h2>
+    <p>Manage all elections in the system.</p>
+
+    <div style="text-align: center; margin: 30px 0 40px;">
+
+        <a href="{{ url_for('admin.create_election_page') }}"
+           class="auth-btn"
+           style="display: inline-block;
+                  width: auto;
+                  text-decoration: none;
+                  padding: 14px 25px;">
+
+            + Create New Election
+
+        </a>
+
+    </div>
+
+    <div class="feature-container">
+
+        {% for election in elections %}
+
+        <div class="feature-card">
+
+            <h3>{{ election.election_name }}</h3>
+
+            <p>{{ election.description or 'No description' }}</p>
+            <p>Start: {{ election.start_at }}</p>
+            <p>End: {{ election.end_at }}</p>
+            <p>Status: {{ election.status }}</p>
+
+            <p>
+                Results:
+                {{ 'Published' if election.results_published else 'Not Published' }}
+            </p>
+
+<a href="{{ url_for('admin.edit_election', election_id=election.election_id) }}"
+class="election-action-btn"
+   style="display: inline-block;
+          width: auto;
+          margin-top: 10px;
+          padding: 9px 16px;
+          background: #0A2540;
+          color: white;
+          font-size: 14px;
+          border-radius: 6px;
+          text-decoration: none;">
+
+    Edit Election
+
+</a>
+<a href="{{ url_for('admin.election_results', election_id=election.election_id) }}"
+class="election-action-btn"
+   style="display: inline-block; width: auto; margin-top: 10px; padding: 9px 16px; background: #0A2540; color: white; font-size: 14px; border-radius: 6px; text-decoration: none;">
+    View Results
+</a>
+            <a href="{{ url_for('admin.candidates', election_id=election.election_id) }}"
+            class="election-action-btn"
+               style="display: inline-block;
+                      width: auto;
+                      margin-top: 15px;
+                      padding: 9px 16px;
+                      background: #0A2540;
+                      color: white;
+                      font-size: 14px;
+                      border-radius: 6px;
+                      text-decoration: none;">
+
+                Manage Candidates
+
+            </a>
+
+            <a href="{{ url_for('admin.eligible_voters', election_id=election.election_id) }}"
+            class="election-action-btn"
+               style="display: inline-block;
+                      width: auto;
+                      margin-top: 10px;
+                      margin-left: 5px;
+                      padding: 9px 16px;
+                      background: #0A2540;
+                      color: white;
+                      font-size: 14px;
+                      border-radius: 6px;
+                      text-decoration: none;">
+
+                Manage Eligible Voters
+
+            </a>
+
+        </div>
+
+        {% else %}
+
+        <p>No elections created yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,56 @@
+
+{% extends "base.html" %}
+
+{% block title %}Election Candidates{% endblock %}
+
+{% block content %}
+
+<section class="features">
+
+    <h2>Election Candidates</h2>
+    <p style="margin-bottom: 45px;">
+    Select your preferred candidate and cast your vote.
+</p>
+
+    <div class="feature-container">
+
+        {% for candidate in candidates %}
+
+        <div class="feature-card">
+
+            <h3>{{ candidate.candidate_name }}</h3>
+
+            <p>Student ID: {{ candidate.student_id }}</p>
+            <p>Department: {{ candidate.department or 'N/A' }}</p>
+            <p>Manifesto: {{ candidate.manifesto or 'N/A' }}</p>
+
+            <form method="POST"
+                  action="{{ url_for('voting.vote', election_id=election_id) }}">
+
+                <input type="hidden"
+                       name="candidate_id"
+                       value="{{ candidate.candidate_id }}">
+
+                <button type="submit"
+                        class="auth-btn"
+                        onclick="return confirm('Are you sure you want to cast your vote?')">
+
+                    Cast Vote
+
+                </button>
+
+            </form>
+
+        </div>
+
+        {% else %}
+
+        <p>No candidates available for this election.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

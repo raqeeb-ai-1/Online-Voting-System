@@ -1,0 +1,57 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home | Online Voting System{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Welcome to Online Voting System</h1>
+
+        <p>
+            A secure and transparent platform for managing
+            multiple online elections.
+        </p>
+
+        <div class="hero-buttons">
+    <a href="{{ url_for('auth.login_page') }}" class="btn primary">
+        Login to Vote
+    </a>
+
+    <a href="{{ url_for('auth.register_page') }}" class="btn secondary">
+        Create Account
+    </a>
+</div>
+    </div>
+</section>
+
+<section class="features">
+    <h2>Our Features</h2>
+
+    <div class="feature-container">
+
+        <div class="feature-card">
+            <h3>Multiple Elections</h3>
+            <p>Manage multiple elections simultaneously.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Secure Voting</h3>
+            <p>One voter can cast only one vote per election.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Live Scheduling</h3>
+            <p>Elections follow their scheduled start and end times.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Transparent Results</h3>
+            <p>Results are published after the election ends and admin approval.</p>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
